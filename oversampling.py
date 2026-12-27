@@ -1,3 +1,4 @@
+import argparse
 import os
 import shutil
 import random
@@ -32,25 +33,29 @@ def oversample_class(label_folder, image_folder, class_id, target_count):
         class_files.append(selected_file)
 
 
+parser = argparse.ArgumentParser(description="Oversampling kelas minoritas dataset YOLO")
+parser.add_argument("--dataset", default="DatasetTomat", help="Folder dataset (berisi train, valid, test)")
+args = parser.parse_args()
+
 # Oversample folder Test
-test_label_folder = "D:/KULIAH/AI/DatasetTomat/test/labels"
-test_image_folder = "D:/KULIAH/AI/DatasetTomat/test/images"
+test_label_folder = os.path.join(args.dataset, "test", "labels")
+test_image_folder = os.path.join(args.dataset, "test", "images")
 oversample_class(test_label_folder, test_image_folder, class_id=0, target_count=69)
 oversample_class(test_label_folder, test_image_folder, class_id=3, target_count=69)
 oversample_class(test_label_folder, test_image_folder, class_id=4, target_count=69)
 oversample_class(test_label_folder, test_image_folder, class_id=2, target_count=69)
 
 # Oversample folder Train
-train_label_folder = "D:/KULIAH/AI/DatasetTomat/train/labels"
-train_image_folder = "D:/KULIAH/AI/DatasetTomat/train/images"
+train_label_folder = os.path.join(args.dataset, "train", "labels")
+train_image_folder = os.path.join(args.dataset, "train", "images")
 oversample_class(train_label_folder, train_image_folder, class_id=0, target_count=1361)
 oversample_class(train_label_folder, train_image_folder, class_id=3, target_count=1361)
 oversample_class(train_label_folder, train_image_folder, class_id=4, target_count=1361)
 oversample_class(train_label_folder, train_image_folder, class_id=2, target_count=1361)
 
 # Oversample folder Valid
-valid_label_folder = "D:/KULIAH/AI/DatasetTomat/valid/labels"
-valid_image_folder = "D:/KULIAH/AI/DatasetTomat/valid/images"
+valid_label_folder = os.path.join(args.dataset, "valid", "labels")
+valid_image_folder = os.path.join(args.dataset, "valid", "images")
 oversample_class(valid_label_folder, valid_image_folder, class_id=0, target_count=142)
 oversample_class(valid_label_folder, valid_image_folder, class_id=3, target_count=142)
 oversample_class(valid_label_folder, valid_image_folder, class_id=4, target_count=142)

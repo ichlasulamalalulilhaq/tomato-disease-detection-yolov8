@@ -1,5 +1,11 @@
-from ultralytics import YOLO
+import argparse
+
 import torch
+from ultralytics import YOLO
+
+parser = argparse.ArgumentParser(description="Latih YOLOv8 untuk deteksi penyakit tomat")
+parser.add_argument("--data", default="DatasetTomat/data.yaml", help="Path ke file data.yaml")
+args = parser.parse_args()
 
 # Cek apakah GPU tersedia
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
@@ -9,7 +15,7 @@ print(f"Menggunakan perangkat {device}")
 model = YOLO("yolov8n.yaml").to(device)  # Gunakan model konfigurasi .yaml
 
 # Tentukan path ke file dataset.yaml Anda
-dataset_path = "D:\\KULIAH\\AI\\DatasetTomat\\data.yaml"
+dataset_path = args.data
 
 # Tentukan jumlah workers berdasarkan jumlah core/logical processors
 workers = 8  # Jumlah workers disesuaikan dengan jumlah core/CPU

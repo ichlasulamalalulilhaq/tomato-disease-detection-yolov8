@@ -1,12 +1,15 @@
+import argparse
 import os
 from collections import Counter
 import matplotlib.pyplot as plt
 
+parser = argparse.ArgumentParser(description="Analisis keseimbangan kelas dataset YOLO")
+parser.add_argument("--dataset", default="DatasetTomat", help="Folder dataset (berisi train, valid, test)")
+args = parser.parse_args()
+
 # List folder anotasi YOLO
 annotations_folders = [
-    "D:/KULIAH/AI/DatasetTomat/test/labels",
-    "D:/KULIAH/AI/DatasetTomat/train/labels",
-    "D:/KULIAH/AI/DatasetTomat/valid/labels"
+    os.path.join(args.dataset, split, "labels") for split in ("test", "train", "valid")
 ]
 
 # Fungsi untuk membaca file label YOLO dan menghitung kelas
